@@ -21,10 +21,10 @@ Phase 1, the spine
 curriculum, Module 1 and the Runner
 ([archived](.agents/plans/archive/phase-2-fan-out.md)), are done, and so is
 the diagnostics log and bug button
-([archived](.agents/plans/archive/bug-report.md)). Phase 3 (SPEC §6.3) has no
-plan yet.
+([archived](.agents/plans/archive/bug-report.md)).
 
-No plan is open.
+Open: [Phase 3](.agents/plans/phase-3-pocket-dojo.md) (SPEC §6.3), the
+hardware gate, then Module 3 (Pocket Dojo) and the mic input.
 
 Plans live in `.agents/plans/`, one per phase or spike; retros in
 `.agents/retros/`. Name each open plan here with a link and what it's for,
