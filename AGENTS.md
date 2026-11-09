@@ -137,7 +137,8 @@ Push back before breaking one.
 - The diagnostics log is `diagnostics` in `src/state/diagnostics.ts`, fed by
   `src/ui/diagnosticsCapture.ts`: console errors and warnings, the context,
   transport, a 1 s heartbeat (levels from `liveBackingProbes()`), MIDI, page
-  and route changes. Modules are captured without doing anything; keep log
+  and route changes, a line per burst of MIDI notes and the battery
+  (`src/ui/gateDiagnostics.ts`; the header keeps the first battery reading). Modules are captured without doing anything; keep log
   text ASCII and free of anything personal (reports are public). The nav's
   bug button sends it, as GitHub issues labelled `bug-report` on
   `FiniteZombie/op-1-school`. A fix's commit message says `Fixes #<n>`, and

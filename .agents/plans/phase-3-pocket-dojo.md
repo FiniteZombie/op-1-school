@@ -13,8 +13,8 @@ confirms the "snare late" drill feels right.
 
 | Row | Name | Kind | Model | Branch | Merge order | Status | Commit |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S1 | Diagnostics for the gate | step | Opus 5.5 | `main` | — | **Next** | |
-| G1 | Hardware gate (**attended**) | step | — | `main` | — | | |
+| S1 | Diagnostics for the gate | step | Opus 5.5 | `main` | — | done 2026-11-08 | |
+| G1 | Hardware gate (**attended**) | step | — | `main` | — | **Next** | |
 | S2 | Spine for Module 3 | step | Opus 5.5 | `phase-3-pocket-dojo` | — | | |
 | L1 | Mic input | lane | Opus 5.5 | `phase-3-pocket-dojo-mic` | 1 | | |
 | L2 | Module 3, Pocket Dojo | lane | Opus 5.5 | `phase-3-pocket-dojo-module-3` | 2 | | |
@@ -23,7 +23,18 @@ confirms the "snare late" drill feels right.
 
 ### Carried forward
 
+- **S1:** the burst summary counts `midi` note-ons from the bus, so it sees
+  notes only while a MIDI input is selected (the bus forwards started sources
+  only). G1's session selects the Field's port first, so that's fine.
+- **S1:** the burst summary isn't checked in the pane (no MIDI device);
+  G1's report is its first real run.
+
 ### Process notes
+
+- **S1:** the Done-when items quote the header as `battery 80% …`; the
+  report writes header rows as `key: value`, so it reads `battery: 80% …`.
+- **S1:** the pane (Chromium on Windows) has `navigator.getBattery`, so its
+  header shows a real reading, not `n/a`.
 
 ## Where the last plans' leftovers go
 

@@ -15,7 +15,7 @@
  * - The touch voice (`NoteVoice`, plan decision 8) sounds `touch` notes once
  *   audio runs, and releases them when audio stops running.
  * - The diagnostics log watches the context, transport and MIDI bridge
- *   (`watchSpine`), and logs each gate tap.
+ *   (`watchSpine`) and the bus's MIDI notes, and logs each gate tap.
  *
  * Nothing here is disposed: the spine lives as long as the page.
  */
@@ -105,7 +105,7 @@ export function createSpine(): Spine {
   }
 
   toneContext.on('statechange', updateAudioState);
-  watchSpine({ toneContext, transport, midi });
+  watchSpine({ toneContext, transport, midi, bus });
 
   const voice = new NoteVoice(bus, () => audioState === 'running');
   audioListeners.add(() => {

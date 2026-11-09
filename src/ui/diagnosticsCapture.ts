@@ -8,19 +8,25 @@
  *   `console.warn` (Tone's warnings read `console.warn` at call time, so
  *   they're caught too) and passes every call through.
  * - `watchSpine()` runs once from `createSpine()`.
+ * - The battery (`BatteryWatch`) starts with `installGlobalCapture()`; MIDI
+ *   notes are summarised per burst (`MidiNoteSummary`), for Phase 3's gate.
  */
 import type * as Tone from 'tone';
 import { liveBackingProbes } from '../audio/VirtualPushSynth';
 import type { TransportEngine } from '../audio/TransportEngine';
 import type { MidiBridge } from '../input/MidiBridge';
+import type { NoteBus } from '../input/NoteInput';
 import { consoleText, diagnostics, formatHeartbeat, type DiagnosticsLog } from '../state/diagnostics';
 import { browserOf, platformOf } from './bugReportText';
+import { BatteryWatch, MidiNoteSummary, type BatteryLike } from './gateDiagnostics';
 
 /** The heartbeat's sampling: levels every 100 ms, a line every 10 samples (1 s). */
 const SAMPLE_MS = 100;
 const SAMPLES_PER_BEAT_LINE = 10;
 
 let globalInstalled = false;
+
+const battery = new BatteryWatch((text) => diagnostics.add('battery', text), () => performance.now());
 
 export function installGlobalCapture(log: DiagnosticsLog = diagnostics): void {
   if (globalInstalled) return;
@@ -50,6 +56,10 @@ export function installGlobalCapture(log: DiagnosticsLog = diagnostics): void {
   document.addEventListener('freeze', () => log.add('page', 'frozen'));
   document.addEventListener('resume', () => log.add('page', 'resumed'));
   log.add('page', `loaded, ${document.visibilityState}`);
+
+  // Not in TypeScript's DOM types; missing on desktop Firefox and Safari.
+  const nav = navigator as Navigator & { getBattery?: () => Promise<BatteryLike> };
+  void battery.start(nav.getBattery?.bind(navigator));
 }
 
 let lastRoute: string | null = null;
@@ -67,7 +77,7 @@ interface Watched {
   midi: MidiBridge;
 }
 
-export function watchSpine({ toneContext, transport, midi }: Watched, log: DiagnosticsLog = diagnostics): void {
+export function watchSpine({ toneContext, transport, midi, bus }: Watched & { bus: NoteBus }, log: DiagnosticsLog = diagnostics): void {
   toneContext.on('statechange', () => {
     log.add('audio', `context ${toneContext.state} at ${toneContext.currentTime.toFixed(3)}`);
   });
@@ -134,6 +144,8 @@ export function watchSpine({ toneContext, transport, midi }: Watched, log: Diagn
     else log.add('midi', `selected in ${e.input?.name ?? 'none'}, out ${e.output?.name ?? 'none'}`);
   });
   midi.onClockModeChange((mode) => log.add('midi', `clock mode ${mode}`));
+  const notes = new MidiNoteSummary((text) => log.add('midi', text));
+  bus.onNote((e) => notes.note(e));
 }
 
 interface HeaderSources extends Watched {
@@ -166,5 +178,6 @@ export function reportHeader({ toneContext, transport, midi, gate, page }: Heade
       'midi',
       `${midi.accessState()}, in ${sel.input?.name ?? 'none'}, out ${sel.output?.name ?? 'none'}, ${midi.clockMode()}`,
     ],
+    ['battery', battery.header()],
   ];
 }

@@ -111,20 +111,41 @@ tape speed follows is checklist item 2 below.
 
 ## Phase 3 hardware checklist
 
-From SPEC §6.3. The owner runs it before Module 3 starts, with the Field
-plugged into the phone, and writes each result in the blank.
+From SPEC §6.3. The owner runs it before Module 3 starts, in one session on
+the phone from the Pages URL, with the Field plugged in, and doesn't reload
+the page until the bug report is sent (the report header's first battery
+reading is from page load). Each item says where its result comes from.
+
+The session:
+
+1. Field in **sync**. On `/dev/spine?dev`: `tap to start audio`, request
+   MIDI, pick the Field's port, `clock out` on, `start`, tape running on the
+   Field. Leave it 30 minutes, listening now and then.
+2. Tap `chords` in the nav (the status bar still reads `clock out`) and run
+   an A0 drill to its first stage change: when it restarts, does the Field
+   start again on bar 1 in time, or lurch (V6)?
+3. Velocity off (Shift+Tempo): play 8 keys, some hard, some gently. Wait
+   5 seconds. Velocity on, soft: the same. Wait 5 seconds. Hard: the same.
+4. Tap the bug button and send the report.
+
+The report's log has one `midi notes … vel min-max (n distinct)` line per
+burst of keys (written 2 s after the last key), and its header's `battery`
+row reads `now (first reading, how long ago)`.
 
 1. Field in **sync** mode, app clock out on: the Field follows the app's tempo.
    Result: yes; `start` starts the Field's tape at the app's tempo (exit
    gate check 8, 2026-10-23).
-2. Same setup, tape running: tape speed matches the app's tempo. Result: ______
-3. Velocity off (Shift+Tempo): notes arrive at velocity 127. Result: ______
-4. Velocity on (soft, then hard): velocity varies. Result: ______
+2. Same setup, tape running: tape speed matches the app's tempo (the owner's
+   ear, step 1). Result: ______
+3. Velocity off (Shift+Tempo): notes arrive at velocity 127 (the first
+   `notes` line reads `vel 127-127 (1 distinct)`). Result: ______
+4. Velocity on (soft, then hard): velocity varies (the second and third
+   `notes` lines have more than one distinct value). Result: ______
 5. The phone doesn't drain over a 30-minute session with the Field attached
-   (battery % before and after). Result: ______
+   (the header's `battery` row, as % per hour). Result: ______
 6. Audio routing behaves as "Android USB-C" above says: the backing loop
-   reaches the Field's USB input, and the phone's own speaker is silent.
-   Result: ______
+   reaches the Field's USB input, and the phone's own speaker is silent (the
+   owner's ear, step 1). Result: ______
 
 ## Exit gate checks (Phase 1, row 12)
 

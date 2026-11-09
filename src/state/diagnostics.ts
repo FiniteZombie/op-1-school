@@ -9,7 +9,7 @@
  * one (`bugReportText.ts`).
  */
 
-export const DIAGNOSTIC_KINDS = ['error', 'warn', 'audio', 'transport', 'beat', 'midi', 'page', 'route', 'note'] as const;
+export const DIAGNOSTIC_KINDS = ['error', 'warn', 'audio', 'transport', 'beat', 'midi', 'page', 'route', 'note', 'battery'] as const;
 export type DiagnosticKind = (typeof DIAGNOSTIC_KINDS)[number];
 
 export interface DiagnosticEntry {
